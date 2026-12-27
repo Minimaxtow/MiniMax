@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MinïMax</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>MinïMax</h1>
+        <p>произносится строго по слогам, к Шанхаю отношения не имеет</p>
+      </div>
+    </header>
+
+    <main>
+      <section id="tab-chats" class="tab active">
+        <div id="ch-list" class="stack"></div>
+
+        <form id="ch-form" class="card">
+          <div class="name">Канал или сообщество с баннером</div>
+          <select id="ch-kind">
+            <option>Канал</option>
+            <option>Сообщество</option>
+          </select>
+          <input id="ch-name" type="text" placeholder="Название" />
+          <input id="ch-btxt" type="text" placeholder="Подпись на баннере" />
+          <select id="ch-theme">
+            <option value="linear-gradient(135deg,#0ea5e9,#6366f1)">Ночной неон</option>
+            <option value="linear-gradient(135deg,#10b981,#06b6d4)">Бирюзовый Будда</option>
+            <option value="linear-gradient(135deg,#f59e0b,#ef4444)">Печка в Простоквашино</option>
+          </select>
+          <input id="ch-url" type="text" placeholder="Ссылка https:// на баннер (необязательно)" />
+          <button type="submit">Создать с баннером</button>
+        </form>
+
+        <div id="msg-list" class="stack"></div>
+
+        <form id="msg-form" class="card">
+          <div class="row">
+            <input id="msg-in" type="text" placeholder="Написать сообщение..." />
+            <button type="submit">Ок</button>
+          </div>
+          <div id="sig-log" class="note"></div>
+        </form>
+      </section>
+
+      <section id="tab-games" class="tab">
+        <div class="card center">
+          <div class="sub">Кликер в духе Teens</div>
+          <div class="name">Неоновый котик</div>
+          <button id="cat-btn" class="cat" type="button">🐱</button>
+          <div id="cat-score" class="score">0</div>
+          <button id="cat-reset" class="ghost" type="button">Сбросить</button>
+        </div>
+      </section>
+
+      <section id="tab-profile" class="tab">
+        <div class="card">
+          <div id="p-banner" class="banner">Баннер MinïMax</div>
+          <div class="row start">
+            <div id="p-ava" class="ava">🐱</div>
+            <div>
+              <div class="name">Анненчик<span id="tag-badge" class="tag hidden"></span></div>
+              <div id="p-bio-view" class="sub">Биография пустая</div>
+            </div>
+          </div>
+          <div class="row">
+            <span class="sub">Скрыть аватарку профиля</span>
+            <input id="hide-ava" type="checkbox" />
+          </div>
+          <input id="p-banner-in" type="text" placeholder="Текст баннера профиля" />
+          <select id="bio-vis">
+            <option value="all">Биография: Все</option>
+            <option value="contacts">Биография: Только контакты</option>
+            <option value="nobody">Биография: Скрыть (Никто)</option>
+          </select>
+          <textarea id="bio-in" rows="2" placeholder="Моя биография..."></textarea>
+        </div>
+
+        <div class="card">
+          <div class="name">Тег в ник</div>
+          <select id="tag-sel">
+            <option value="">Без тега</option>
+            <option value="опека">опека</option>
+            <option value="простоквашинец">простоквашинец</option>
+            <option value="custom">Свой образец (800 чатов)</option>
+          </select>
+          <div id="custom-box" class="stack hidden">
+            <div id="chat-prog" class="note"></div>
+            <input id="custom-in" type="text" placeholder="Свой тег" />
+            <div class="row">
+              <button id="farm-btn" type="button" class="ghost">+100 чатов</button>
+              <button id="buy-btn" type="button">Поставить (800)</button>
+            </div>
+          </div>
+          <div id="tag-note" class="note"></div>
+        </div>
+
+        <div class="card">
+          <div class="name">Сканер лица (мем-режим)</div>
+          <div id="scan-box" class="scan">
+            <div class="line"></div>
+            <div id="scan-emo" class="emo">😐</div>
+            <div id="scan-lbl" class="sub">Нажми «Сканировать»</div>
+          </div>
+          <div class="row">
+            <button id="scan-btn" type="button" class="grow">Сканировать</button>
+            <select id="tier-sel" class="auto">
+              <option value="random">Рандом</option>
+              <option value="5-7">5–7</option>
+              <option value="09:15">09:15</option>
+              <option value="17:18">17:18</option>
+            </select>
+          </div>
+          <div id="scan-note" class="note"></div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="sub">Режим призрака (блок read и typing)</span><input id="ghost-cb" type="checkbox" /></div>
+          <div class="row"><span class="sub">Произносить строго по слогам</span><input class="perk" data-k="syl" type="checkbox" /></div>
+          <div class="row"><span class="sub">Шум клавиатуры обезьян-ботов</span><input class="perk" data-k="mon" type="checkbox" /></div>
+          <div class="row"><span class="sub">Режим бирюзового Будды (90 vs 300)</span><input class="perk" data-k="bud" type="checkbox" /></div>
+          <div class="row"><span class="sub">Счётчик морганий в секунду</span><input class="perk" data-k="blk" type="checkbox" /></div>
+          <div id="perk-note" class="note"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav>
+      <button type="button" class="active" data-tab="chats">Чаты</button>
+      <button type="button" data-tab="games">Игры</button>
+      <button type="button" data-tab="profile">Профиль</button>
+    </nav>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
